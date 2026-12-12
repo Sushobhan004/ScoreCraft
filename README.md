@@ -3,44 +3,98 @@
 <h1>ScoreCraft</h1>
 <p><strong>AI-Powered MCQ &amp; OMR Examination Evaluation Platform</strong></p>
 <p>
-  A security-hardened, responsive examination SaaS for grading printed OMR bubble sheets,
-  handwritten answer lists, and merged multi-student PDFs — complete with confidence-gated
-  human review and one-click Excel / PDF result registers.
+  An API-first, security-hardened examination evaluation SaaS platform built for schools, coaching institutes, and university exam cells — combining <strong>automated OpenCV OMR bubble checking</strong>, <strong>handwritten answer recognition</strong>, <strong>merged multi-student batch Excel generation</strong>, and <strong>confidence-gated human verification</strong>.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12" />
-  <img src="https://img.shields.io/badge/Django-DRF-092E20?style=flat-square&logo=django&logoColor=white" alt="Django REST Framework" />
-  <img src="https://img.shields.io/badge/React_18-TS-2563EB?style=flat-square&logo=react&logoColor=white" alt="React 18 TypeScript" />
-  <img src="https://img.shields.io/badge/OpenCV-OMR-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV OMR Engine" />
-  <img src="https://img.shields.io/badge/Auth-WebAuthn-4F46E5?style=flat-square" alt="WebAuthn Security" />
-  <img src="https://img.shields.io/badge/Docker-Compose-0EA5E9?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose" />
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12" />
+  <img src="https://img.shields.io/badge/Django-REST_Framework-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django REST Framework" />
+  <img src="https://img.shields.io/badge/React_18-TypeScript-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 18 TypeScript" />
+  <img src="https://img.shields.io/badge/OpenCV-OMR_Engine-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV OMR Engine" />
 </p>
 
-**[Platform Overview](#what-this-system-does)** &nbsp;·&nbsp; **[Local Setup](#quick-local-setup-windows-powershell)** &nbsp;·&nbsp; **[Working Procedures](#complete-working-procedures-step-by-step)** &nbsp;·&nbsp; **[Every Button Guide](#complete-guide-to-every-button-easy-language)** &nbsp;·&nbsp; **[Tests](#automated-testing--verification)**
+**[Tech Stack](#tech-stack)** &nbsp;·&nbsp; **[Key Features](#key-features)** &nbsp;·&nbsp; **[Quick Setup](#quick-local-setup-windows-powershell)** &nbsp;·&nbsp; **[Working Procedures](#complete-working-procedures-step-by-step)** &nbsp;·&nbsp; **[Every Button Guide](#complete-guide-to-every-button-easy-language)**
 
 </div>
 
 ---
 
-## Navigation
+<a id="tech-stack"></a>
+
+## 💻 Tech Stack
+
+### Backend & API
+![Python 3.12](https://img.shields.io/badge/PYTHON_3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Django 5.1+](https://img.shields.io/badge/DJANGO_5.1+-092E20?style=for-the-badge&logo=django&logoColor=white)
+![Django REST Framework](https://img.shields.io/badge/DJANGO_REST_FRAMEWORK-A30000?style=for-the-badge&logo=django&logoColor=white)
+![Celery](https://img.shields.io/badge/CELERY-37814A?style=for-the-badge&logo=celery&logoColor=white)
+![Redis](https://img.shields.io/badge/REDIS-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/POSTGRESQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLITE-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Pytest](https://img.shields.io/badge/PYTEST-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+
+### Computer Vision, OCR & Document Exports
+![OpenCV](https://img.shields.io/badge/OPENCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
+![PyMuPDF](https://img.shields.io/badge/PYMUPDF-EA580C?style=for-the-badge)
+![PyPDF](https://img.shields.io/badge/PYPDF-B91C1C?style=for-the-badge)
+![Tesseract OCR](https://img.shields.io/badge/TESSERACT_OCR-0D9488?style=for-the-badge)
+![NumPy](https://img.shields.io/badge/NUMPY-013243?style=for-the-badge&logo=numpy&logoColor=4DABCF)
+![OpenPyXL Excel](https://img.shields.io/badge/OPENPYXL_.XLSX-217346?style=for-the-badge)
+![ReportLab PDF](https://img.shields.io/badge/REPORTLAB_.PDF-E11D48?style=for-the-badge)
+
+### Frontend & Responsive Web
+![React 18](https://img.shields.io/badge/REACT_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TYPESCRIPT-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite 5](https://img.shields.io/badge/VITE_5-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![React Router](https://img.shields.io/badge/REACT_ROUTER-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)
+![CSS Design System](https://img.shields.io/badge/CSS3_DESIGN_SYSTEM-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![Vitest](https://img.shields.io/badge/VITEST-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)
+
+### Security, Authentication & DevOps
+![WebAuthn FIDO2](https://img.shields.io/badge/WEBAUTHN_FIDO2-4F46E5?style=for-the-badge)
+![Argon2id](https://img.shields.io/badge/ARGON2ID-7C3AED?style=for-the-badge)
+![Fernet Crypto](https://img.shields.io/badge/FERNET_ENCRYPTION-9333EA?style=for-the-badge)
+![Docker](https://img.shields.io/badge/DOCKER-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Nginx](https://img.shields.io/badge/NGINX-009639?style=for-the-badge&logo=nginx&logoColor=white)
+![Git](https://img.shields.io/badge/GIT-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white)
+
+---
+
+<a id="key-features"></a>
+
+## ✨ Key Features
+
+- **Multi-Format Input & Security-First Validation**: Accepts digital PDFs, rotated/skewed scanned PDFs, merged multi-student packets, and `.jpg` / `.jpeg` / `.png` images — enforcing strict file header inspection, page limits (`MAX_PDF_PAGES=10`, `BATCH_MAX_PDF_PAGES=500`), upload caps (`20 MB`), and active script/launch blocking while safely permitting passive `C2PA` (`Content Credentials`) badges.
+- **High-Precision OpenCV + Tesseract OMR Engine**: Aligns sheets via deskew/perspective normalization, measures bubble fill-intensity ratios, detects Paper Sets (`A`–`D`), and classifies every question cleanly (`A`–`E`, `BLANK`, `MULTIPLE_MARKS`, `UNCERTAIN`, `INVALID_REGION`) using distinct semantic status colors (`Green`, `Red`, `Amber`, `Orange`, `Neutral Grey`).
+- **Deterministic `Decimal` Grading Engine**: Strictly separated from OCR/computer vision so no language model or classifier modifies grading logic — calculates exact `Decimal` marks across configurable positive marks, negative penalties, unattempted marks, multi-answer keys, dropped/bonus questions, and optional `Multi-mark = Wrong` auto-penalties.
+- **Zero-Manual Batch Upload & Class `.xlsx` Generation**: Upload one merged PDF packet containing an entire classroom, automatically split and grade each student page in one batch execution, extract roll number/name metadata directly from sheets, and download one ready-to-use `OpenPyXL` Excel register alongside individual `ReportLab` PDF scorecards.
+- **Confidence-Gated Human Review & Audit Trail**: Sends high-confidence pages straight through grading while flagging `MULTIPLE_MARKS` or `UNCERTAIN` responses in the side-by-side **OMR Evaluation Workspace** with zoomable sheet previews — logging `original detection`, `corrected answer`, `previous score`, `updated score`, and evaluator reason on every manual override.
+- **Invite-Only WebAuthn, `Argon2id` & Trusted Device Auth**: Zero public registration — protected by single-use invite activation tokens, `Argon2id` password hashing, `HttpOnly` cookie sessions, FIDO2/WebAuthn passkeys, `TOTP` MFA, Trusted Device approvals, step-up reauthentication prompts, and Fernet at-rest encryption.
+- **Responsive SaaS Dashboard (`320px–1920px+`)**: Built with a collapsible `#151B32` deep navy desktop sidebar, slide-out mobile drawer, touch-friendly mobile card tables, persisted `Light / Dark` modes, one-click `Verify All` on parsed official answer keys, and a complete plain-language reference for every single button.
+
+---
+
+<a id="navigation"></a>
+
+## 🧭 Navigation & Workflow
 
 | Section | Covers | Jump |
 | :--- | :--- | :--- |
-| **Platform Overview** | Core capabilities, OMR + OCR support, and deterministic grading | [What This System Does](#what-this-system-does) |
-| **Architecture & Layout** | Tech stack breakdown and repository directory structure | [Tech Stack & Project Structure](#tech-stack--project-structure) |
-| **Local Setup** | Windows PowerShell setup for Django backend and React frontend | [Quick Local Setup](#quick-local-setup-windows-powershell) |
-| **Production & Config** | Docker Compose stack and complete `.env` variable reference | [Docker](#docker-production-deployment) · [Env Variables](#environment-variables-reference) |
-| **Working Procedures** | 7 step-by-step guides from first login to automated class Excel exports | [Complete Working Procedures](#complete-working-procedures-step-by-step) |
-| **UI Button Reference** | Plain-language explanation for every button across all 10 screens | [Complete Guide to Every Button](#complete-guide-to-every-button-easy-language) |
-| **Verification & Reports** | Pytest, Vitest, Pyright commands and engineering audit reports | [Automated Testing](#automated-testing--verification) · [Project Reports](#additional-project-reports) |
+| **Tech Stack & Project Layout** | Full categorized stack badges and repository directory layout | [Tech Stack](#tech-stack) · [Project Structure](#project-structure) |
+| **Local Development Setup** | Windows PowerShell setup for Django API and React Vite frontend | [Quick Local Setup](#quick-local-setup-windows-powershell) |
+| **Production & Configuration** | Docker Compose stack and every `.env` configuration option | [Docker](#docker-production-deployment) · [Env Variables](#environment-variables-reference) |
+| **Working Procedures** | 7 end-to-end guides from first login to batch class Excel generation | [Complete Working Procedures](#complete-working-procedures-step-by-step) |
+| **UI Button Reference** | Easy-language explanation for every button across all 10 screens | [Complete Guide to Every Button](#complete-guide-to-every-button-easy-language) |
+| **Testing & Audit Reports** | Pytest, Vitest, Pyright verification & engineering reports | [Automated Testing](#automated-testing--verification) · [Project Reports](#additional-project-reports) |
 
 <details>
-<summary><strong>Full Index — All 7 Procedures &amp; 10 Screen Button Guides</strong></summary>
+<summary><strong>📑 Expand Full Index — All 7 Procedures &amp; 10 Screen Button Guides</strong></summary>
 
 <br>
 
-| Working Procedures (Step-by-Step) | Screen-by-Screen Button Reference |
+| Step-by-Step Working Procedures | UI Screen &amp; Button Reference |
 | :--- | :--- |
 | [1. First-Time Onboarding, Login & Security](#procedure-1-first-time-onboarding-login--security) | [1. Sidebar & Top Header Controls](#1-sidebar--top-header-controls) |
 | [2. Creating an Exam & Publishing Answer Keys](#procedure-2-creating-an-exam--publishing-official-answer-keys) | [2. Login & Account Activation Pages](#2-login--account-activation-pages) |
@@ -64,37 +118,21 @@ flowchart LR
     D -- "Uncertain / Multi-Mark" --> F["Manual Review Workspace"]
     F --> E
     E --> G["Finalized Score · Excel & PDF Register"]
+
+    style A fill:#4F46E5,stroke:#312E81,color:#FFFFFF
+    style B fill:#0EA5E9,stroke:#0369A1,color:#FFFFFF
+    style C fill:#7C3AED,stroke:#4C1D95,color:#FFFFFF
+    style D fill:#D97706,stroke:#92400E,color:#FFFFFF
+    style E fill:#2563EB,stroke:#1E40AF,color:#FFFFFF
+    style F fill:#EA580C,stroke:#9A3412,color:#FFFFFF
+    style G fill:#16A34A,stroke:#166534,color:#FFFFFF
 ```
 
 ---
 
-## What This System Does
+<a id="project-structure"></a>
 
-- **Checks Multiple Input Types**: Accepts digital PDFs, scanned PDFs (including rotated, skewed, multi-page, and merged multi-student packets), and `.jpg` / `.jpeg` / `.png` images.
-- **Security-First PDF Validation**: Validates file headers, page limits (`MAX_PDF_PAGES=10` for individual uploads; `BATCH_MAX_PDF_PAGES=500` for batch uploads), size limits (`20 MB` default), and scans for disallowed active scripts/launch actions while allowing standard passive C2PA `"Content Credentials"` metadata containers.
-- **Accurate Bubble & Mark Detection**: Uses OpenCV + PyMuPDF + Tesseract OCR to align sheets, detect bubble fill intensity, and classify every question clearly:
-  - `A`, `B`, `C`, `D`, `E` (Green when evaluated **Correct**)
-  - **Incorrect** (Red)
-  - `MULTIPLE_MARKS` (Amber — auto-marked wrong when **Multi-mark = Wrong** is checked, or paused for review)
-  - `UNCERTAIN` / `NEEDS_REVIEW` (Orange — flagged for human inspection)
-  - `BLANK` (Neutral Grey — zero marks for unanswered)
-  - `INVALID_REGION` (Red — unreadable/damaged region)
-- **Deterministic Grading Engine**: Separate from OCR/CV detection; computes marks with exact `Decimal` precision supporting positive marks, negative penalties, unattempted marks, multiple accepted answers, dropped questions, bonus marks, and audited manual revisions.
-- **Batch Processing with Zero Manual Entry**: Upload a multi-page merged PDF containing dozens or hundreds of students, automatically split by page/student, read student details from each sheet, evaluate, and download one complete `.xlsx` Excel sheet.
-- **Responsive Modern SaaS Interface**: Works across mobile phones (`320px+`), tablets (`768px–1024px`), and desktop displays (`1280px–1920px+`), featuring a fixed/collapsible sidebar on desktop, slide-out drawer on mobile, responsive student cards instead of cramped tables on phones, and persisted **Light / Dark Mode**.
-
----
-
-## Tech Stack & Project Structure
-
-| Layer | Technology |
-| :--- | :--- |
-| **Backend API** | Python 3.12, Django, Django REST Framework, PostgreSQL / SQLite |
-| **Background Workers** | Celery + Redis (optional eager execution in local dev without Redis) |
-| **Computer Vision & OCR** | OpenCV (`opencv-python-headless`), PyMuPDF (`pymupdf`), `pypdf`, Tesseract (`pytesseract`), NumPy, Pillow |
-| **Reports & Exports** | `openpyxl` (`.xlsx` Excel workbooks), `reportlab` (`.pdf` reports) |
-| **Authentication & Crypto** | Argon2id (`argon2-cffi`), WebAuthn / FIDO2 (`webauthn`), `pyotp`, `cryptography` (Fernet at-rest encryption) |
-| **Frontend UI** | React 18, TypeScript, Vite, React Router v6, `lucide-react`, CSS Design-Token System (Light & Dark themes) |
+## 📁 Project Structure
 
 ```text
 cheacker/

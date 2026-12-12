@@ -1,48 +1,70 @@
 <div align="center">
 
-# ScoreCraft — AI-Powered MCQ & OMR Evaluation Platform
+<h1>ScoreCraft</h1>
+<p><strong>AI-Powered MCQ &amp; OMR Examination Evaluation Platform</strong></p>
+<p>
+  A security-hardened, responsive examination SaaS for grading printed OMR bubble sheets,
+  handwritten answer lists, and merged multi-student PDFs — complete with confidence-gated
+  human review and one-click Excel / PDF result registers.
+</p>
 
-**A security-hardened, responsive examination evaluation SaaS for checking printed OMR bubble sheets, handwritten answer lists, and merged student PDFs—complete with confidence-gated human verification and one-click Excel/PDF result registers.**
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12" />
+  <img src="https://img.shields.io/badge/Django-DRF-092E20?style=flat-square&logo=django&logoColor=white" alt="Django REST Framework" />
+  <img src="https://img.shields.io/badge/React_18-TS-2563EB?style=flat-square&logo=react&logoColor=white" alt="React 18 TypeScript" />
+  <img src="https://img.shields.io/badge/OpenCV-OMR-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV OMR Engine" />
+  <img src="https://img.shields.io/badge/Auth-WebAuthn-4F46E5?style=flat-square" alt="WebAuthn Security" />
+  <img src="https://img.shields.io/badge/Docker-Compose-0EA5E9?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose" />
+</p>
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Django](https://img.shields.io/badge/Django-REST_Framework-092E20?style=for-the-badge&logo=django&logoColor=white)
-![React](https://img.shields.io/badge/React_18-TypeScript-61DAFB?style=for-the-badge&logo=react&logoColor=111827)
-![OpenCV](https://img.shields.io/badge/OpenCV-PyMuPDF-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-
-[What This System Does](#what-this-system-does) • [Local Setup](#quick-local-setup-windows-powershell) • [Working Procedures](#complete-working-procedures-step-by-step) • [Every Button Guide](#complete-guide-to-every-button-easy-language)
+**[Platform Overview](#what-this-system-does)** &nbsp;·&nbsp; **[Local Setup](#quick-local-setup-windows-powershell)** &nbsp;·&nbsp; **[Working Procedures](#complete-working-procedures-step-by-step)** &nbsp;·&nbsp; **[Every Button Guide](#complete-guide-to-every-button-easy-language)** &nbsp;·&nbsp; **[Tests](#automated-testing--verification)**
 
 </div>
 
 ---
 
-## Table of Contents
-1. [What This System Does](#what-this-system-does)
-2. [Tech Stack & Project Structure](#tech-stack--project-structure)
-3. [Quick Local Setup (Windows PowerShell)](#quick-local-setup-windows-powershell)
-4. [Docker Production Deployment](#docker-production-deployment)
-5. [Environment Variables Reference](#environment-variables-reference)
-6. [Complete Working Procedures (Step-by-Step)](#complete-working-procedures-step-by-step)
-   - [Procedure 1: First-Time Onboarding, Login & Security](#procedure-1-first-time-onboarding-login--security)
-   - [Procedure 2: Creating an Exam & Publishing Official Answer Keys](#procedure-2-creating-an-exam--publishing-official-answer-keys)
-   - [Procedure 3: Checking an Individual Student Answer Sheet](#procedure-3-checking-an-individual-student-answer-sheet)
-   - [Procedure 4: Batch Upload & Automatic Class Excel Generation](#procedure-4-batch-upload--automatic-class-excel-generation)
-   - [Procedure 5: Manual Review, Correction & Result Finalization](#procedure-5-manual-review-correction--result-finalization)
-   - [Procedure 6: Under-the-Hood PDF, OMR & Deterministic Scoring Pipeline](#procedure-6-under-the-hood-pdf-omr--deterministic-scoring-pipeline)
-   - [Procedure 7: Result Register Exports & Admin Security Maintenance](#procedure-7-result-register-exports--admin-security-maintenance)
-7. [Complete Guide to Every Button (Easy Language)](#complete-guide-to-every-button-easy-language)
-   - [Sidebar & Top Header Controls](#1-sidebar--top-header-controls)
-   - [Login & Account Activation Pages](#2-login--account-activation-pages)
-   - [Dashboard Page](#3-dashboard-page)
-   - [Examinations & Official Answer Keys Page](#4-examinations--official-answer-keys-page)
-   - [Submissions & Batch Upload Page](#5-submissions--batch-upload-page)
-   - [OMR Evaluation Workspace Page](#6-omr-evaluation-workspace-page)
-   - [Centralized Result Register Page](#7-centralized-result-register-page)
-   - [Trusted Devices & Recovery Page](#8-trusted-devices--recovery-page)
-   - [Security & User Administration Page](#9-security--user-administration-page)
-   - [Security Reauthentication Popup](#10-security-reauthentication-popup)
-8. [Automated Testing & Verification](#automated-testing--verification)
-9. [Additional Project Reports](#additional-project-reports)
+## Navigation
+
+| Section | Covers | Jump |
+| :--- | :--- | :--- |
+| **Platform Overview** | Core capabilities, OMR + OCR support, and deterministic grading | [What This System Does](#what-this-system-does) |
+| **Architecture & Layout** | Tech stack breakdown and repository directory structure | [Tech Stack & Project Structure](#tech-stack--project-structure) |
+| **Local Setup** | Windows PowerShell setup for Django backend and React frontend | [Quick Local Setup](#quick-local-setup-windows-powershell) |
+| **Production & Config** | Docker Compose stack and complete `.env` variable reference | [Docker](#docker-production-deployment) · [Env Variables](#environment-variables-reference) |
+| **Working Procedures** | 7 step-by-step guides from first login to automated class Excel exports | [Complete Working Procedures](#complete-working-procedures-step-by-step) |
+| **UI Button Reference** | Plain-language explanation for every button across all 10 screens | [Complete Guide to Every Button](#complete-guide-to-every-button-easy-language) |
+| **Verification & Reports** | Pytest, Vitest, Pyright commands and engineering audit reports | [Automated Testing](#automated-testing--verification) · [Project Reports](#additional-project-reports) |
+
+<details>
+<summary><strong>Full Index — All 7 Procedures &amp; 10 Screen Button Guides</strong></summary>
+
+<br>
+
+| Working Procedures (Step-by-Step) | Screen-by-Screen Button Reference |
+| :--- | :--- |
+| [1. First-Time Onboarding, Login & Security](#procedure-1-first-time-onboarding-login--security) | [1. Sidebar & Top Header Controls](#1-sidebar--top-header-controls) |
+| [2. Creating an Exam & Publishing Answer Keys](#procedure-2-creating-an-exam--publishing-official-answer-keys) | [2. Login & Account Activation Pages](#2-login--account-activation-pages) |
+| [3. Checking an Individual Student Answer Sheet](#procedure-3-checking-an-individual-student-answer-sheet) | [3. Dashboard Page](#3-dashboard-page) |
+| [4. Batch Upload & Class Excel Generation](#procedure-4-batch-upload--automatic-class-excel-generation) | [4. Examinations & Official Answer Keys Page](#4-examinations--official-answer-keys-page) |
+| [5. Manual Review, Correction & Finalization](#procedure-5-manual-review-correction--result-finalization) | [5. Submissions & Batch Upload Page](#5-submissions--batch-upload-page) |
+| [6. PDF, OMR & Deterministic Scoring Pipeline](#procedure-6-under-the-hood-pdf-omr--deterministic-scoring-pipeline) | [6. OMR Evaluation Workspace Page](#6-omr-evaluation-workspace-page) |
+| [7. Result Register Exports & Admin Maintenance](#procedure-7-result-register-exports--admin-security-maintenance) | [7. Centralized Result Register Page](#7-centralized-result-register-page) |
+| | [8. Trusted Devices & Recovery Page](#8-trusted-devices--recovery-page) |
+| | [9. Security & User Administration Page](#9-security--user-administration-page) |
+| | [10. Security Reauthentication Popup](#10-security-reauthentication-popup) |
+
+</details>
+
+```mermaid
+flowchart LR
+    A["PDF / Image Upload"] --> B["PDF Security & C2PA Validator"]
+    B --> C["OpenCV Bubble & OCR Engine"]
+    C --> D{"Confidence Gate"}
+    D -- "High Confidence" --> E["Deterministic Scorer"]
+    D -- "Uncertain / Multi-Mark" --> F["Manual Review Workspace"]
+    F --> E
+    E --> G["Finalized Score · Excel & PDF Register"]
+```
 
 ---
 

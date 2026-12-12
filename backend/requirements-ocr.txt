@@ -1,0 +1,4 @@
+-r requirements.txt
+# Optional heavy OCR engines for isolated OCR worker containers:
+# paddleocr>=2.8.0
+# paddlepaddle>=2.6.0

@@ -1,0 +1,37 @@
+from django.urls import path
+from .views import (
+    AdminAnswerKeyDetailView,
+    AdminAnswerKeyBatchUploadView,
+    AdminAnswerKeyParseView,
+    AdminAnswerKeyPreviewView,
+    AdminAnswerKeyPublishView,
+    AdminAnswerKeyQuestionEditView,
+    AdminAnswerKeyVerifyAllView,
+    AdminAnswerKeysUploadCreateView,
+    AdminCreateExamView,
+    AdminCreateMarkingSchemeView,
+    AdminEditExamView,
+    ExamDetailView,
+    ExamSetsView,
+    ExamsListView,
+    PublishedAnswerKeyView,
+)
+
+urlpatterns = [
+    path("admin/exams", AdminCreateExamView.as_view()),
+    path("exams", ExamsListView.as_view()),
+    path("exams/<uuid:exam_id>", ExamDetailView.as_view()),
+    path("admin/exams/<uuid:exam_id>", AdminEditExamView.as_view()),
+    path("admin/exams/<uuid:exam_id>/marking-schemes", AdminCreateMarkingSchemeView.as_view()),
+    path("admin/exams/<uuid:exam_id>/sets", ExamSetsView.as_view()),
+    path("exams/<uuid:exam_id>/sets", ExamSetsView.as_view()),
+    path("admin/exams/<uuid:exam_id>/answer-keys", AdminAnswerKeysUploadCreateView.as_view()),
+    path("admin/exams/<uuid:exam_id>/answer-keys/batch", AdminAnswerKeyBatchUploadView.as_view()),
+    path("admin/answer-keys/<uuid:key_id>", AdminAnswerKeyDetailView.as_view()),
+    path("admin/answer-keys/<uuid:key_id>/parse", AdminAnswerKeyParseView.as_view()),
+    path("admin/answer-keys/<uuid:key_id>/preview", AdminAnswerKeyPreviewView.as_view()),
+    path("admin/answer-keys/<uuid:key_id>/questions/<int:q_num>", AdminAnswerKeyQuestionEditView.as_view()),
+    path("admin/answer-keys/<uuid:key_id>/verify-all", AdminAnswerKeyVerifyAllView.as_view()),
+    path("admin/answer-keys/<uuid:key_id>/publish", AdminAnswerKeyPublishView.as_view()),
+    path("exams/<uuid:exam_id>/published-answer-key", PublishedAnswerKeyView.as_view()),
+]

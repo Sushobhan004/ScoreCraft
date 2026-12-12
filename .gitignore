@@ -1,0 +1,35 @@
+# Secrets & Environment Files
+.env
+.env.*
+!.env.example
+
+# Python / Django
+*.pyc
+*.pyo
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+backend/.venv/
+.venv/
+venv/
+backend/db.sqlite3
+*.sqlite3
+*.db
+backend/staticfiles/
+backend/private_storage/
+backend/media/
+
+# Datasets & Large Archives
+datasets/
+Testing.zip
+*.zip
+
+# Node / Vite Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
+# IDE & OS Files
+.vscode/
+.DS_Store
+Thumbs.db
